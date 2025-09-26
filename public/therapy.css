@@ -1,0 +1,570 @@
+body {
+    min-height: 100vh;
+    background-color: #ffffff;
+    color: #111827;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 288px;
+    background-color: #ffffff;
+    border-right: 1px solid rgba(229, 231, 235, 0.7);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    z-index: 40;
+}
+
+@media (min-width: 768px) {
+    .sidebar {
+        transform: translateX(0);
+    }
+}
+
+.sidebar-header {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+}
+
+.sidebar-logo {
+    height: 36px;
+    width: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(229, 231, 235, 0.7);
+    display: grid;
+    place-content: center;
+}
+
+.sidebar-logo-icon {
+    height: 20px;
+    width: 20px;
+    color: #059669;
+}
+
+.sidebar-title {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.sidebar-nav {
+    margin-top: 16px;
+    padding: 0 8px;
+    flex: 1;
+}
+
+.sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #374151;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.sidebar-nav-item:hover {
+    background-color: #f3f4f6;
+}
+
+.sidebar-nav-item.active {
+    background-color: #111827;
+    color: #ffffff;
+}
+
+.sidebar-nav-icon-svg {
+    width: 16px;
+    height: 16px;
+    color: #6b7280;
+}
+
+.sidebar-nav-item.active .sidebar-nav-icon-svg {
+    color: #ffffff;
+}
+
+/* Main content */
+.main-content {
+    flex: 1;
+}
+
+@media (min-width: 768px) {
+    .main-content {
+        margin-left: 288px;
+    }
+}
+
+/* Header */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+}
+
+.header-container {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+@media (min-width: 640px) {
+    .header-container {
+        padding: 0 24px;
+    }
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    width: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(229, 231, 235, 0.7);
+    background: transparent;
+    cursor: pointer;
+}
+
+@media (min-width: 768px) {
+    .header-menu-btn {
+        display: none;
+    }
+}
+
+.header-menu-icon {
+    width: 20px;
+    height: 20px;
+    color: #374151;
+}
+
+/* Main section */
+.main {
+    padding: 32px 16px;
+}
+
+@media (min-width: 640px) {
+    .main {
+        padding: 32px 24px;
+    }
+}
+
+.main-title {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.main-subtitle {
+    color: #4b5563;
+    margin-top: 4px;
+}
+
+/* New Therapy Tracking Content */
+.tabs-container {
+    margin-top: 32px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tabs {
+    display: flex;
+    gap: 32px;
+}
+
+.tab {
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.tab.active {
+    color: #111827;
+    border-bottom-color: #111827;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.stat-icon {
+    width: 20px;
+    height: 20px;
+    color: #3b82f6;
+}
+
+.stat-icon.green {
+    color: #10b981;
+}
+
+.stat-icon.success {
+    color: #059669;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 600;
+    color: #111827;
+    margin-top: 4px;
+}
+
+.session-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 24px;
+    border-left: 4px solid #3b82f6;
+}
+
+.session-header {
+    display: flex;
+    justify-content: between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.session-info {
+    flex: 1;
+}
+
+.session-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.session-subtitle {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.session-badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: auto;
+}
+
+.session-progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0;
+}
+
+.progress-label {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.progress-time {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.progress-bar {
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    margin: 8px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #111827;
+    width: 15%;
+    transition: width 0.3s ease;
+}
+
+.treatment-steps {
+    margin-top: 24px;
+}
+
+.steps-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 16px;
+}
+
+.step-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.step-item:last-child {
+    border-bottom: none;
+}
+
+.step-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #d1d5db;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.step-checkbox.completed {
+    background: #10b981;
+    border-color: #10b981;
+}
+
+.step-checkbox.completed::after {
+    content: '✓';
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.step-content {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.step-name {
+    font-size: 14px;
+    color: #374151;
+}
+
+.step-name.completed {
+    color: #6b7280;
+    text-decoration: line-through;
+}
+
+.step-duration {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.step-status {
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #f3f4f6;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.btn-secondary {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    color: #374151;
+}
+
+.btn-secondary:hover {
+    background: #f9fafb;
+}
+
+.btn-primary {
+    background: #111827;
+    border: 1px solid #111827;
+    color: #ffffff;
+    margin-left: auto;
+}
+
+.btn-primary:hover {
+    background: #374151;
+}
+
+.progress-percent {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    margin-left: auto;
+}
+.no-sessions {
+    text-align: center;
+    padding: 60px 20px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-top: 24px;
+}
+
+.no-sessions-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.no-sessions h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.no-sessions p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.header-welcome {
+    font-size: 16px;
+    font-weight: 500;
+    color: #374151;
+}
+.therapy-actions {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(229, 231, 235, 0.7);
+    display: flex;
+    gap: 12px;
+}
+
+.btn-complete {
+    padding: 10px 20px;
+    background-color: #059669; /* Green color matching your theme */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-complete:hover {
+    background-color: #047857; /* Darker green on hover */
+}
+
+.btn-pending {
+    padding: 10px 20px;
+    background-color: #dc2626; /* Red color for pending action */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-pending:hover {
+    background-color: #b91c1c; /* Darker red on hover */
+}
+
+/* Alternative color scheme if you prefer using your primary colors */
+.btn-complete.alternative {
+    background-color: #111827; /* Your dark primary color */
+}
+
+.btn-complete.alternative:hover {
+    background-color: #1f2937; /* Darker shade */
+}
+
+.btn-pending.alternative {
+    background-color: #6b7280; /* Your gray color */
+}
+
+.btn-pending.alternative:hover {
+    background-color: #4b5563; /* Darker gray */
+}
+
+/* If you want outline buttons instead */
+.btn-complete.outline {
+    background-color: transparent;
+    border: 2px solid #059669;
+    color: #059669;
+}
+
+.btn-complete.outline:hover {
+    background-color: #059669;
+    color: #ffffff;
+}
+
+.btn-pending.outline {
+    background-color: transparent;
+    border: 2px solid #dc2626;
+    color: #dc2626;
+}
+
+.btn-pending.outline:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+}

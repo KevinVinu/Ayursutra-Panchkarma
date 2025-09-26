@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PanchaFlow • Notification Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/Notification.css">
+</head>
+<body class="body">
+    <div class="container">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="activity" class="sidebar-logo-icon"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>
+                </div>
+                <div>
+                    <div class="sidebar-title">Ayursutra</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="sidebar-nav-item" href="/dashboard?doctor_id=<%= doctor.doctor_id %>">
+                    <span class="sidebar-nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="home" class="sidebar-nav-icon-svg"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                    </span>
+                    <span class="sidebar-nav-text">Dashboard</span>
+                </a>
+                <a class="sidebar-nav-item" href="/patients?doctor_id=<%= doctor.doctor_id %>">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" class="sidebar-nav-icon-svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                    <span class="sidebar-nav-text">Patients</span>
+                </a>
+                <a class="sidebar-nav-item" href="/appointments?doctor_id=<%= doctor.doctor_id %>">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar" class="sidebar-nav-icon-svg"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>
+                    <span class="sidebar-nav-text">Appointments</span>
+                </a>
+                <a class="sidebar-nav-item" href="/therapy-tracking?doctor_id=<%= doctor.doctor_id %>">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="activity" class="sidebar-nav-icon-svg"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>
+                    <span class="sidebar-nav-text">Therapy Tracking</span>
+                </a>
+                <a class="sidebar-nav-item" href="/progress?doctor_id=<%= doctor.doctor_id %>">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="sidebar-nav-icon-svg"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>
+                    <span class="sidebar-nav-text">Progress</span>
+                </a>
+                <a class="sidebar-nav-item active" href="/notifications?doctor_id=<%= doctor.doctor_id %>">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" class="sidebar-nav-icon-svg"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>
+                    <span class="sidebar-nav-text">Notifications</span>
+                </a>
+                <a class="sidebar-nav-item" href="/feedback?doctor_id=<%= doctor.doctor_id %>">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" class="sidebar-nav-icon-svg"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg>
+                    <span class="sidebar-nav-text">Feedback</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer"></div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main-content">
+            <!-- Top bar -->
+            <header class="header">
+                <div class="header-container">
+                    <div class="header-left">
+                        <button id="menuBtn" class="header-menu-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="panel-left-open" class="header-menu-icon"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m14 9 3 3-3 3"></path></svg>
+                        </button>
+                    </div>
+                    <div class="header-right">
+                        <span class="doctor-name">Dr. <%= doctor.name %></span>
+                        <div class="doctor-avatar">
+                            <%= doctor.name.charAt(0) %>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="main">
+                <div>
+                    <h1 class="main-title">Notification Center</h1>
+                    <p class="main-subtitle">Automated patient communications and alerts</p>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Notifications</span>
+                            <svg class="stat-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5v-5a7.81 7.81 0 01-15 0V7h5l-5-5-5 5h5v5a7.81 7.81 0 0115 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-value"><%= stats.totalNotifications %></div>
+                        <div class="stat-subtitle"><%= stats.unreadToday %> unread today</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Patient Alerts</span>
+                            <svg class="stat-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <div class="stat-value"><%= stats.patientAlerts %></div>
+                        <div class="stat-subtitle"><%= stats.pendingActions %> pending actions</div>
+                    </div>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All Notifications</button>
+                </div>
+
+                <!-- Recent Notifications -->
+                <div class="notification-section">
+                    <div class="section-header">
+                        <h3 class="section-title">
+                            <svg class="section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Recent Notifications
+                        </h3>
+                        <a href="#" class="view-all-btn" id="markAllRead">Mark all as read</a>
+                    </div>
+
+                    <div class="notification-list">
+                        <% if (notifications.length > 0) { %>
+                            <% notifications.forEach(notification => { %>
+                                <div class="notification-item <%= notification.is_read ? '' : 'unread' %>">
+                                    <div class="notification-icon <%= getNotificationIconType(notification.activity_type) %>">
+                                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<%= getNotificationIconPath(notification.activity_type) %>"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="notification-content">
+                                        <div class="notification-title"><%= getNotificationTitle(notification.activity_type) %></div>
+                                        <div class="notification-message">
+                                            <%= notification.activity_type %>
+                                            <% if (notification.patient_name) { %>
+                                                - <strong><%= notification.patient_name %></strong>
+                                            <% } %>
+                                        </div>
+                                        <div class="notification-time">
+                                            <%= formatTimeAgo(notification.created_at) %>
+                                        </div>
+                                        <div class="notification-actions">
+                                            <% if (!notification.is_read) { %>
+                                                <button class="btn btn-primary mark-read-btn" data-activity-id="<%= notification.activity_id %>">Mark as Read</button>
+                                            <% } %>
+                                        </div>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        <% } else { %>
+                            <div class="notification-item">
+                                <div class="notification-content">
+                                    <div class="notification-title">No Notifications</div>
+                                    <div class="notification-message">You're all caught up! No new notifications.</div>
+                                </div>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Mark as read functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mark individual notification as read
+            document.querySelectorAll('.mark-read-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const activityId = this.getAttribute('data-activity-id');
+                    markAsRead(activityId, this);
+                });
+            });
+
+            // Mark all as read
+            document.getElementById('markAllRead').addEventListener('click', function(e) {
+                e.preventDefault();
+                markAllAsRead();
+            });
+
+            function markAsRead(activityId, button) {
+                fetch('/mark-notification-read', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ activity_id: activityId })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const notificationItem = button.closest('.notification-item');
+                        notificationItem.classList.remove('unread');
+                        button.remove();
+                        updateNotificationStats();
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            }
+
+            function markAllAsRead() {
+                fetch('/mark-all-notifications-read', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    body: JSON.stringify({ doctor_id: '<%= doctor.doctor_id %>' })
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.querySelectorAll('.notification-item').forEach(item => {
+                            item.classList.remove('unread');
+                        });
+                        document.querySelectorAll('.mark-read-btn').forEach(btn => {
+                            btn.remove();
+                        });
+                        updateNotificationStats();
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            }
+
+            function updateNotificationStats() {
+                // You can implement real-time stats update here
+                location.reload(); // Simple reload for demo
+            }
+        });
+    </script>
+</body>
+</html>

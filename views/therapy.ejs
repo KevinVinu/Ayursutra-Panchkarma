@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ayursutra • Therapy Tracking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="therapy.css">
+</head> 
+<body class="body">
+    <div class="container">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sidebar-logo-icon">
+                        <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="sidebar-title">Ayursutra</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="sidebar-nav-item" href="/dashboard?doctor_id=<%= doctor.doctor_id %>">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sidebar-nav-icon-svg">
+                        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+                        <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a class="sidebar-nav-item" href="/patients?doctor_id=<%= doctor.doctor_id %>">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sidebar-nav-icon-svg">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span>Patients</span>
+                </a>
+                <a class="sidebar-nav-item" href="/appointments?doctor_id=<%= doctor.doctor_id %>">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sidebar-nav-icon-svg">
+                        <path d="M8 2v4"></path>
+                        <path d="M16 2v4"></path>
+                        <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                        <path d="M3 10h18"></path>
+                    </svg>
+                    <span>Appointments</span>
+                </a>
+                <a class="sidebar-nav-item active" href="/therapy-tracking?doctor_id=<%= doctor.doctor_id %>">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sidebar-nav-icon-svg">
+                        <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+                    </svg>
+                    <span>Therapy Tracking</span>
+                </a>
+                <a class="sidebar-nav-item" href="/progress?doctor_id=<%= doctor.doctor_id %>">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="sidebar-nav-icon-svg">
+        <path d="M16 7h6v6"></path>
+        <path d="m22 7-8.5 8.5-5-5L2 17"></path>
+    </svg>
+    <span class="sidebar-nav-text">Progress</span>
+</a>
+                   <a class="sidebar-nav-item" href="/notifications?doctor_id=<%= doctor.doctor_id %>">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" class="sidebar-nav-icon-svg">
+        <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+        <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path>
+    </svg>
+    <span class="sidebar-nav-text">Notifications</span>
+</a>
+                <a class="sidebar-nav-item" href="/feedback?doctor_id=<%= doctor.doctor_id %>">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" class="sidebar-nav-icon-svg">
+        <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span class="sidebar-nav-text">Feedback</span>
+</a>
+ 
+            </nav>
+            <div class="sidebar-footer"></div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main-content">
+            <!-- Top bar -->
+            <header class="header">
+                <div class="header-container">
+                    <div class="header-left">
+                        <button id="menuBtn" class="header-menu-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="header-menu-icon">
+                                <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                                <path d="M9 3v18"></path>
+                                <path d="m14 9 3 3-3 3"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="header-right">
+                        <span class="header-doctor-name">Dr. <%= doctor.name %></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="main">
+                <div>
+                    <h1 class="main-title">Therapy Tracking</h1>
+                    <p class="main-subtitle">Monitor real-time therapy sessions and progress</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <div class="tab active">Active Sessions</div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Active Sessions</div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon">
+                                <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-value"><%= stats.activeSessions %></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Avg. Duration</div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon green">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12,6 12,12 16,14"/>
+                            </svg>
+                        </div>
+                        <div class="stat-value"><%= stats.avgDuration %>m</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Success Rate</div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon success">
+                                <path d="m9 12 2 2 4-4"/>
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                        </div>
+                        <div class="stat-value"><%= stats.successRate %>%</div>
+                    </div>
+                </div>
+
+                <!-- Therapy Sessions -->
+                <% if (therapies.length === 0) { %>
+                    <div class="no-therapies">
+                        <p>No therapy sessions found. Therapies will appear here once added to patients.</p>
+                    </div>
+                <% } else { %>
+                    <% therapies.forEach(function(therapy) { %>
+                        <div class="session-card" data-therapy-id="<%= therapy.therapy_id %>">
+                            <div class="session-header">
+                                <div class="session-info">
+                                    <div class="session-title"><%= therapy.patient_name %> - <%= therapy.therapy_name %></div>
+                                    <div class="session-subtitle">
+                                        Dr. <%= therapy.doctor_name %> • 
+                                        <%= therapy.duration_minutes %> minutes • 
+                                        Added: <%= new Date(therapy.created_at).toLocaleDateString() %>
+                                    </div>
+                                </div>
+                                <div class="session-badge <%= therapy.status === 'completed' ? 'completed' : 'in-progress' %>">
+                                    <%= therapy.status === 'completed' ? 'Completed' : 'In Progress' %>
+                                </div>
+                                <div class="progress-percent">
+                                    Progress<br>
+                                    <strong><%= therapy.status === 'completed' ? '100%' : '0%' %></strong>
+                                </div>
+                            </div>
+
+                            <div class="session-progress-info">
+                                <div class="progress-label">
+                                    Status: <span class="status-<%= therapy.status %>"><%= therapy.status %></span>
+                                </div>
+                                <div class="progress-time"><%= therapy.duration_minutes %> minutes total</div>
+                            </div>
+
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: <%= therapy.status === 'completed' ? '100%' : '0%' %>"></div>
+                            </div>
+
+                            <% if (therapy.notes) { %>
+                                <div class="therapy-notes">
+                                    <strong>Notes:</strong> <%= therapy.notes %>
+                                </div>
+                            <% } %>
+
+                            <div class="therapy-actions">
+                                <% if (therapy.status === 'pending') { %>
+                                    <button class="btn-complete" onclick="markTherapyComplete(<%= therapy.therapy_id %>)">
+                                        Mark as Complete
+                                    </button>
+                                <% } else { %>
+                                    <button class="btn-pending" onclick="markTherapyPending(<%= therapy.therapy_id %>)">
+                                        Mark as Pending
+                                    </button>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } %>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Mobile menu toggle
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            document.getElementById('sidebar').style.transform = 
+                document.getElementById('sidebar').style.transform === 'translateX(0px)' 
+                    ? 'translateX(-100%)' 
+                    : 'translateX(0px)';
+        });
+
+        // Mark therapy as complete
+        async function markTherapyComplete(therapyId) {
+            try {
+                const response = await fetch('/update-therapy-status', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        therapy_id: therapyId,
+                        status: 'completed'
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Therapy marked as complete!');
+                    location.reload(); // Refresh to show updated status
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error updating therapy status. Please try again.');
+            }
+        }
+
+        // Mark therapy as pending
+        async function markTherapyPending(therapyId) {
+            try {
+                const response = await fetch('/update-therapy-status', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        therapy_id: therapyId,
+                        status: 'pending'
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Therapy marked as pending!');
+                    location.reload(); // Refresh to show updated status
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error updating therapy status. Please try again.');
+            }
+        }
+
+        // Progress animation for pending therapies
+        setTimeout(() => {
+            document.querySelectorAll('.session-card').forEach(card => {
+                const therapyId = card.getAttribute('data-therapy-id');
+                const status = card.querySelector('.session-badge').textContent.trim();
+                
+                if (status === 'In Progress') {
+                    const progressFill = card.querySelector('.progress-fill');
+                    progressFill.style.width = '0%';
+                    setTimeout(() => {
+                        progressFill.style.width = '0%'; // Can be updated based on actual progress
+                    }, 100);
+                }
+            });
+        }, 1000);
+    </script>
+</body>
+</html>

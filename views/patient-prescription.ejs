@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PanchaFlow • Prescriptions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 288px;
+            background-color: #ffffff;
+            border-right: 1px solid rgba(229, 231, 235, 0.7);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px;
+            margin-bottom: 8px;
+        }
+
+        .logo {
+            height: 36px;
+            width: 36px;
+            border-radius: 8px;
+            border: 1px solid rgba(229, 231, 235, 0.7);
+            display: grid;
+            place-content: center;
+        }
+
+        .logo-icon {
+            height: 20px;
+            width: 20px;
+            color: #059669;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .nav-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #374151;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .nav-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .nav-item.active {
+            background-color: #e5f5f0;
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .nav-item.active .nav-icon {
+            color: #059669;
+        }
+
+        .nav-icon {
+            width: 16px;
+            height: 16px;
+            color: #6b7280;
+        }
+
+        .separator {
+            border-top: 1px solid #e5e7eb;
+            margin: 12px 0;
+        }
+
+        .widget {
+            background-color: #ffffff;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .widget h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .widget p {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+        
+        .widget .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 9999px;
+            background-color: #f3f4f6;
+            color: #4b5563;
+        }
+        
+        .widget .status-pill.excellent {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #e5e7eb;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-button {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .primary-btn {
+            background-color: #059669;
+            color: #ffffff;
+            border: none;
+        }
+
+        .primary-btn:hover {
+            background-color: #047857;
+        }
+
+        .secondary-btn {
+            background-color: #e5f5f0;
+            color: #059669;
+            border: none;
+        }
+
+        .secondary-btn:hover {
+            background-color: #c9e6d9;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #111827;
+            color: #ffffff;
+            display: grid;
+            place-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-info {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .main {
+            flex: 1;
+            padding: 32px 24px;
+            overflow-y: auto;
+        }
+        
+        /* Prescription specific styles */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .page-header-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .page-header p {
+            font-size: 16px;
+            color: #6b7280;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background-color: #111827;
+            color: #ffffff;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.15s;
+            flex-shrink: 0;
+            border: none;
+        }
+
+        .download-btn:hover {
+            background-color: #1f2937;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .prescriptions-container {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .prescriptions-nav {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            padding-top: 8px;
+        }
+
+        .prescriptions-nav-item {
+            background: none;
+            border: none;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.15s;
+        }
+
+        .prescriptions-nav-item:hover {
+            color: #111827;
+        }
+
+        .prescriptions-nav-item.active {
+            color: #111827;
+            font-weight: 600;
+        }
+
+        .prescriptions-nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #111827;
+        }
+
+        .prescription-list-container {
+            padding: 24px;
+        }
+
+        .prescription-list-header {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+        
+        .prescription-list-item {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 24px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .prescription-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .prescription-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .prescription-item-header h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .prescription-item-header .tag {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 9999px;
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .prescription-item-header .download-link {
+            font-size: 14px;
+            color: #374151;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .prescription-item-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .prescription-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .prescription-details strong {
+            color: #111827;
+            font-weight: 600;
+        }
+        
+        .progress-bar-container {
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            height: 8px;
+            margin-top: 8px;
+        }
+
+        .progress-bar {
+            background-color: #059669;
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 0.3s ease-in-out;
+        }
+        
+        .prescription-instructions {
+            background-color: #f9fafb;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            margin-top: 16px;
+        }
+        
+        .prescription-instructions h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .prescription-instructions p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #6b7280;
+        }
+
+        .prescription-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .action-button {
+            padding: 10px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background-color: #ffffff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .action-button:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .quick-actions {
+            margin-top: 24px;
+            padding: 24px;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+        }
+
+        .quick-actions-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        
+        .quick-action-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 8px;
+            padding: 20px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            background-color: #f9fafb;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .quick-action-button:hover {
+            border-color: #059669;
+            background-color: #e5f5f0;
+        }
+        
+        .quick-action-icon {
+            width: 24px;
+            height: 24px;
+            color: #6b7280;
+        }
+        
+        .quick-action-button:hover .quick-action-icon {
+            color: #059669;
+        }
+
+
+        /* Responsive Overrides */
+        @media (max-width: 1024px) {
+            .page-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+            }
+            .prescription-list-item {
+                flex-direction: column;
+            }
+            .prescription-item-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main {
+                padding: 24px 16px;
+            }
+            .header {
+                padding: 0 16px;
+            }
+            .prescriptions-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-bottom: 16px;
+            }
+            .quick-actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                        <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+                    </svg>
+                </div>
+                <span class="logo-text">PanchaFlow</span>
+            </div>
+
+            <nav class="nav-section">
+                <a href="/patient-dashboard?patient_id=<%= patient.patient_id %>" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
+                        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+                        <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                
+                 <a href="/patient-appointments?patient_id=<%= patient.patient_id %>" class="nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
+        <path d="M8 2v4"></path>
+        <path d="M16 2v4"></path>
+        <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+        <path d="M3 10h18"></path>
+    </svg>
+    <span>Appointments</span>
+</a>
+                  <a href="/patient-therapy?patient_id=<%= patient.patient_id %>" class="nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
+        <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+    </svg>
+    <span>Therapy Progress</span>
+</a>
+                <a href="#" class="nav-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
+                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <path d="M8 12h8"></path>
+                        <path d="M8 16h8"></path>
+                    </svg>
+                    <span>Prescriptions</span>
+                </a>
+          
+                <a href="/patient-profile?patient_id=<%= patient.patient_id %>" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+
+            
+            <div class="widget">
+
+            <a href="/login.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" x2="9" y1="12" y2="12"></line>
+                    </svg>
+                    <span>Logout</span>
+                </a>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <div class="header-left">
+
+                </div>
+                <div class="header-actions">
+                    <div class="user-menu">
+                        <div class="user-avatar">AS</div>
+                        <span class="user-info">Ayush Sharma</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main">
+                <div class="page-header">
+                    <div class="page-header-text">
+                        <h1>Prescriptions</h1>
+                        <p>View your ongoing and past prescriptions and recommendations</p>
+                    </div>
+                    <button class="download-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                        Download All
+                    </button>
+                </div>
+                
+                <input type="text" class="search-input" placeholder="Search prescriptions...">
+
+                <div class="prescriptions-container">
+                    <div class="prescriptions-nav">
+                        <button class="prescriptions-nav-item active">Active Prescriptions (3)</button>
+                    </div>
+                    <div class="prescription-list-container">
+                        <div class="prescription-list-header">
+                            Current Prescriptions (3)
+                        </div>
+                        <div class="prescription-list">
+                            
+                            <!-- Prescription Item 1 -->
+                            <div class="prescription-list-item">
+                                <div class="prescription-item-header">
+                                    <div>
+                                        <h4>Triphala Churna <span class="tag">Active</span></h4>
+                                        <p>Herbal Powder • Digestive Health</p>
+                                    </div>
+                                    <a href="#" class="download-link">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                                        Download
+                                    </a>
+                                </div>
+                                <div class="prescription-item-content">
+                                    <div class="prescription-details">
+                                        <strong>Dosage:</strong>
+                                        <p>1 teaspoon</p>
+                                        <strong>Frequency:</strong>
+                                        <p>Before sleep daily</p>
+                                        <strong>Duration:</strong>
+                                        <p>30 days</p>
+                                        <strong>Prescribed by:</strong>
+                                        <p>Dr. Rajesh Sharma</p>
+                                    </div>
+                                    <div class="prescription-details">
+                                        <strong>Progress:</strong>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar" style="width: 35%;"></div>
+                                        </div>
+                                        <span>35% complete</span>
+                                        <strong>Timeline:</strong>
+                                        <p>12/12/2024 - 14/01/2025</p>
+                                    </div>
+                                </div>
+                                <div class="prescription-instructions">
+                                    <h5>Instructions:</h5>
+                                    <p>Mix with warm water and consume before sleep. Helps with digestion and detoxification. <br><strong>Side Effects:</strong> May cause looser motions initially.</p>
+                                </div>
+                                <div class="prescription-actions">
+                                    <button class="action-button">Set Reminder</button>
+                                    <button class="action-button">Mark as Taken</button>
+                                </div>
+                            </div>
+
+                            <!-- Prescription Item 2 -->
+                            <div class="prescription-list-item">
+                                <div class="prescription-item-header">
+                                    <div>
+                                        <h4>Ashwagandha Tablets <span class="tag">Active</span></h4>
+                                        <p>Tablet • Stress & Immunity</p>
+                                    </div>
+                                    <a href="#" class="download-link">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                                        Download
+                                    </a>
+                                </div>
+                                <div class="prescription-item-content">
+                                    <div class="prescription-details">
+                                        <strong>Dosage:</strong>
+                                        <p>2 tablets</p>
+                                        <strong>Frequency:</strong>
+                                        <p>Twice daily</p>
+                                        <strong>Duration:</strong>
+                                        <p>60 days</p>
+                                        <strong>Prescribed by:</strong>
+                                        <p>Dr. Priya Patel</p>
+                                    </div>
+                                    <div class="prescription-details">
+                                        <strong>Progress:</strong>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar" style="width: 28%;"></div>
+                                        </div>
+                                        <span>28% complete</span>
+                                        <strong>Timeline:</strong>
+                                        <p>10/12/2024 - 08/02/2025</p>
+                                    </div>
+                                </div>
+                                <div class="prescription-instructions">
+                                    <h5>Instructions:</h5>
+                                    <p>Take with warm milk or water after meals. Helps reduce stress and improve energy. <br><strong>Side Effects:</strong> Rare drowsiness in some individuals</p>
+                                </div>
+                                <div class="prescription-actions">
+                                    <button class="action-button">Set Reminder</button>
+                                    <button class="action-button">Mark as Taken</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Prescription Item 3 -->
+                            <div class="prescription-list-item">
+                                <div class="prescription-item-header">
+                                    <div>
+                                        <h4>Brahmi Oil <span class="tag">Active</span></h4>
+                                        <p>Medicated Oil • Mental Health</p>
+                                    </div>
+                                    <a href="#" class="download-link">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                                        Download
+                                    </a>
+                                </div>
+                                <div class="prescription-item-content">
+                                    <div class="prescription-details">
+                                        <strong>Dosage:</strong>
+                                        <p>5-10 drops</p>
+                                        <strong>Frequency:</strong>
+                                        <p>Daily</p>
+                                        <strong>Duration:</strong>
+                                        <p>45 days</p>
+                                        <strong>Prescribed by:</strong>
+                                        <p>Dr. Amita Verma</p>
+                                    </div>
+                                    <div class="prescription-details">
+                                        <strong>Progress:</strong>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-bar" style="width: 32%;"></div>
+                                        </div>
+                                        <span>32% complete</span>
+                                        <strong>Timeline:</strong>
+                                        <p>12/12/2024 - 26/01/2025</p>
+                                    </div>
+                                </div>
+                                <div class="prescription-instructions">
+                                    <h5>Instructions:</h5>
+                                    <p>Apply on scalp and massage gently before sleep. Enhances memory and promotes sound sleep.</p>
+                                    <p><strong>Side Effects:</strong> None reported</p>
+                                </div>
+                                <div class="prescription-actions">
+                                    <button class="action-button">Set Reminder</button>
+                                    <button class="action-button">Mark as Taken</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

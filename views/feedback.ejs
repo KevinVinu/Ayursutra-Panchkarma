@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>PanchaFlow - Feedback System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap">
+    <style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style>
+    <link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap">
+    <style id="all-fonts-style-font-roboto">.font-roboto { font-family: 'Roboto', sans-serif !important; }</style>
+    <link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap">
+    <style id="all-fonts-style-font-montserrat">.font-montserrat { font-family: 'Montserrat', sans-serif !important; }</style>
+    <link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap">
+    <style id="all-fonts-style-font-poppins">.font-poppins { font-family: 'Poppins', sans-serif !important; }</style>
+    <link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap">
+    <style id="all-fonts-style-font-playfair">.font-playfair { font-family: 'Playfair Display', serif !important; }</style>
+    <link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap">
+    <style id="all-fonts-style-font-instrument-serif">.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }</style>
+    <link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap">
+    <style id="all-fonts-style-font-merriweather">.font-merriweather { font-family: 'Merriweather', serif !important; }</style>
+    <link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap">
+    <style id="all-fonts-style-font-bricolage">.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }</style>
+    <link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap">
+    <style id="all-fonts-style-font-jakarta">.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }</style>
+    <link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap">
+    <style id="all-fonts-style-font-manrope">.font-manrope { font-family: 'Manrope', sans-serif !important; }</style>
+    <link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap">
+    <style id="all-fonts-style-font-space-grotesk">.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }</style>
+    <link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap">
+    <style id="all-fonts-style-font-work-sans">.font-work-sans { font-family: 'Work Sans', sans-serif !important; }</style>
+    <link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap">
+    <style id="all-fonts-style-font-pt-serif">.font-pt-serif { font-family: 'PT Serif', serif !important; }</style>
+    <link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap">
+    <style id="all-fonts-style-font-geist-mono">.font-geist-mono { font-family: 'Geist Mono', monospace !important; }</style>
+    <link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap">
+    <style id="all-fonts-style-font-space-mono">.font-space-mono { font-family: 'Space Mono', monospace !important; }</style>
+    <link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap">
+    <style id="all-fonts-style-font-quicksand">.font-quicksand { font-family: 'Quicksand', sans-serif !important; }</style>
+    <link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap">
+    <style id="all-fonts-style-font-nunito">.font-nunito { font-family: 'Nunito', sans-serif !important; }</style>
+</head>
+<body class="min-h-screen bg-white text-gray-800 antialiased" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;">
+  <div class="min-h-screen">
+    <!-- Sidebar updated to match yahi.css -->
+    <aside class="fixed inset-y-0 left-0 w-[288px] bg-white border-r border-gray-200/70 flex flex-col -translate-x-full md:translate-x-0 transition-transform z-40">
+      <div class="flex h-16 pr-5 pl-5 gap-x-3 gap-y-3 items-center">
+        <div class="grid place-content-center w-9 h-9 border-gray-200/70 border rounded-md">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart w-[20px] h-[20px]" data-lucide="activity" data-icon-replaced="true" style="width: 20px; height: 20px; color: rgb(5, 150, 105);">
+            <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+          </svg>
+        </div>
+        <h1 class="text-[20px] font-semibold text-gray-900 tracking-tight">Ayursutra</h1>
+      </div>
+
+      <nav class="flex-1 mt-4 pr-2 pl-2">
+        <a href="/dashboard?doctor_id=<%= doctor.doctor_id %>" class="group flex items-center gap-3 px-3 py-2.5 rounded-md text-[15px] font-medium tracking-tight text-gray-700 hover:bg-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="home" class="lucide lucide-home lucide-layout-dashboard group-hover:text-gray-700 w-[16px] h-[16px]" data-icon-replaced="true" style="width: 16px; height: 16px; color: rgb(55, 65, 81);">
+            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+            <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          </svg>
+          Dashboard
+        </a>
+        <a href="/patients?doctor_id=<%= doctor.doctor_id %>" class="group flex items-center gap-3 px-3 py-2.5 rounded-md text-[15px] font-medium tracking-tight text-gray-700 hover:bg-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" class="lucide lucide-users w-4 h-4 text-gray-500 group-hover:text-gray-700">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+          </svg>
+          Patients
+        </a>
+        <a href="/appointments?doctor_id=<%= doctor.doctor_id %>" class="group flex items-center gap-3 px-3 py-2.5 rounded-md text-[15px] font-medium tracking-tight text-gray-700 hover:bg-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar" class="lucide lucide-calendar w-4 h-4 text-gray-500 group-hover:text-gray-700">
+            <path d="M8 2v4"></path>
+            <path d="M16 2v4"></path>
+            <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+            <path d="M3 10h18"></path>
+          </svg>
+          Appointments
+        </a>
+        <a href="/therapy-tracking?doctor_id=<%= doctor.doctor_id %>" class="group flex items-center gap-3 px-3 py-2.5 rounded-md text-[15px] font-medium tracking-tight text-gray-700 hover:bg-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="activity" class="lucide lucide-activity w-4 h-4 text-gray-500 group-hover:text-gray-700">
+            <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>
+          </svg>
+          Therapy Tracking
+        </a>
+        <a href="/progress?doctor_id=<%= doctor.doctor_id %>" class="group flex items-center gap-3 px-3 py-2.5 rounded-md text-[15px] font-medium tracking-tight text-gray-700 hover:bg-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up w-4 h-4 text-gray-500 group-hover:text-gray-700">
+            <path d="M16 7h6v6"></path>
+            <path d="m22 7-8.5 8.5-5-5L2 17"></path>
+          </svg>
+          Progress
+        </a>
+        <a href="#" class="group flex items-center gap-3 px-3 py-2.5 rounded-md text-[15px] font-medium tracking-tight text-gray-700 hover:bg-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" class="lucide lucide-bell w-4 h-4 text-gray-500 group-hover:text-gray-700">
+            <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+            <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path>
+          </svg>
+          Notifications
+        </a>
+        <a href="/feedback?doctor_id=<%= doctor.doctor_id %>" class="group flex items-center gap-3 px-3 py-2.5 rounded-md text-[15px] font-semibold tracking-tight bg-gray-900 text-white hover:bg-gray-800">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" class="lucide lucide-message-square w-4 h-4 text-white">
+            <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path>
+          </svg>
+          Feedback
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main (unchanged) -->
+    <main class="md:ml-[288px] flex-1 md:p-8 pt-6 pr-6 pb-6 pl-6">
+      <!-- Header -->
+      <header class="flex border-gray-200 border-b mb-8 pb-4 items-center justify-end">
+        <div class="flex items-center gap-3">
+          <span class="text-sm text-gray-700">Dr. <%= doctor.name %></span>
+          <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+            <span class="text-sm font-medium text-gray-700"><%= doctor.name.charAt(0) %></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Feedback System -->
+      <section class="">
+        <div class="flex items-center justify-between mb-6">
+          <div class="">
+            <h2 class="text-[24px] font-semibold text-gray-900 tracking-tight">Feedback System</h2>
+            <p class="text-sm text-gray-500">Patient feedback and treatment effectiveness analysis</p>
+          </div>
+          <button class="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold px-4 py-2.5 rounded-md transition hover:outline hover:outline-1 hover:outline-gray-700">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus w-4 h-4">
+              <path d="M5 12h14"></path>
+              <path d="M12 5v14"></path>
+            </svg>
+            Request Feedback
+          </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="inline-flex bg-gray-100 rounded-full p-1 mb-8">
+          <button id="btn-feedback" class="tab-link hover:text-gray-900 transition text-sm font-medium text-gray-600 rounded-full pt-2 pr-4 pb-2 pl-4" onclick="switchTab('feedback')">Patient Feedback</button>
+          <button id="btn-analytics" class="tab-link hover:text-gray-900 transition text-sm font-semibold text-gray-900 bg-white rounded-full pt-2 pr-4 pb-2 pl-4 shadow-sm" onclick="switchTab('analytics')">Analytics</button>
+        </div>
+
+        <!-- Sliding Content -->
+        <div class="relative overflow-hidden">
+          <div id="tab-track" class="flex w-[200%] transition-transform duration-500 ease-in-out" style="transform: translateX(0%);">
+            <!-- Analytics Panel (default visible) -->
+            <div class="w-1/2 shrink-0">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Rating Distribution -->
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                  <h3 class="text-[18px] font-semibold text-gray-900">Rating Distribution</h3>
+                  <p class="text-sm text-gray-500 mb-5">Breakdown of patient ratings</p>
+
+                  <div class="flex flex-col gap-4">
+                    <!-- Item -->
+                    <div class="flex items-center gap-3 text-sm text-gray-500">
+                      <span class="w-10 shrink-0">5 ★</span>
+                      <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gray-700 rounded-full" style="width: 90%;"></div>
+                      </div>
+                      <span class="w-10 text-right shrink-0 text-gray-700">28</span>
+                    </div>
+
+                    <div class="flex items-center gap-3 text-sm text-gray-500">
+                      <span class="w-10 shrink-0">4 ★</span>
+                      <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gray-700 rounded-full" style="width: 50%;"></div>
+                      </div>
+                      <span class="w-10 text-right shrink-0 text-gray-700">15</span>
+                    </div>
+
+                    <div class="flex items-center gap-3 text-sm text-gray-500">
+                      <span class="w-10 shrink-0">3 ★</span>
+                      <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gray-700 rounded-full" style="width: 15%;"></div>
+                      </div>
+                      <span class="w-10 text-right shrink-0 text-gray-700">5</span>
+                    </div>
+
+                    <div class="flex items-center gap-3 text-sm text-gray-500">
+                      <span class="w-10 shrink-0">2 ★</span>
+                      <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gray-700 rounded-full" style="width: 8%;"></div>
+                      </div>
+                      <span class="w-10 text-right shrink-0 text-gray-700">2</span>
+                    </div>
+
+                    <div class="flex items-center gap-3 text-sm text-gray-500">
+                      <span class="w-10 shrink-0">1 ★</span>
+                      <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gray-700 rounded-full" style="width: 0%;"></div>
+                      </div>
+                      <span class="w-10 text-right shrink-0 text-gray-700">0</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Therapy Ratings -->
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                  <h3 class="text-[18px] font-semibold text-gray-900">Therapy Ratings</h3>
+                  <p class="text-sm text-gray-500 mb-5">Average ratings by therapy type</p>
+
+                  <div class="flex flex-col divide-y divide-gray-100">
+                    <!-- Item -->
+                    <div class="flex items-center justify-between py-3">
+                      <div class="">
+                        <h4 class="text-sm font-medium text-gray-900">Abhyanga</h4>
+                        <p class="text-xs text-gray-500">22 reviews</p>
+                      </div>
+                      <div class="inline-flex items-center gap-1.5 font-semibold text-gray-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-5 h-5 text-amber-500">
+                          <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <span>4.8</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between py-3">
+                      <div class="">
+                        <h4 class="text-sm font-medium text-gray-900">Shirodhara</h4>
+                        <p class="text-xs text-gray-500">18 reviews</p>
+                      </div>
+                      <div class="inline-flex items-center gap-1.5 font-semibold text-gray-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-5 h-5 text-amber-500">
+                          <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <span>4.6</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between py-3">
+                      <div>
+                        <h4 class="text-sm font-medium text-gray-900">Udvartana</h4>
+                        <p class="text-xs text-gray-500">15 reviews</p>
+                      </div>
+                      <div class="inline-flex items-center gap-1.5 font-semibold text-gray-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-5 h-5 text-amber-500">
+                          <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <span>4.5</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between py-3">
+                      <div>
+                        <h4 class="text-sm font-medium text-gray-900">Panchakarma Consultation</h4>
+                        <p class="text-xs text-gray-500">12 reviews</p>
+                      </div>
+                      <div class="inline-flex items-center gap-1.5 font-semibold text-gray-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-5 h-5 text-amber-500">
+                          <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <span>4.9</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between py-3">
+                      <div class="">
+                        <h4 class="text-sm font-medium text-gray-900">Nasya</h4>
+                        <p class="text-xs text-gray-500">8 reviews</p>
+                      </div>
+                      <div class="inline-flex items-center gap-1.5 font-semibold text-gray-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-5 h-5 text-amber-500">
+                          <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <span>4.2</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Practitioner Performance -->
+                <div class="bg-white border border-gray-200 rounded-lg p-6 lg:col-span-2">
+                  <h3 class="text-[18px] font-semibold text-gray-900">Practitioner Performance</h3>
+                  <p class="text-sm text-gray-500 mb-5">Individual practitioner ratings and specialties</p>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Item -->
+                    <div class="flex items-start justify-between p-4 border border-gray-200 rounded-md hover:bg-gray-50 transition">
+                      <div>
+                        <h4 class="text-[16px] font-semibold text-gray-900">Dr. Priya Sharma</h4>
+                        <p class="text-xs text-gray-500 mb-3">22 reviews</p>
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2.5 py-1 rounded">Abhyanga</span>
+                          <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2.5 py-1 rounded">Consultation</span>
+                        </div>
+                      </div>
+                      <div class="inline-flex items-center gap-1.5 font-semibold text-gray-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-5 h-5 text-amber-500">
+                          <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <span>4.9</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-start justify-between p-4 border border-gray-200 rounded-md hover:bg-gray-50 transition">
+                      <div>
+                        <h4 class="text-[16px] font-semibold text-gray-900">Dr. Amit Patel</h4>
+                        <p class="text-xs text-gray-500 mb-3">28 reviews</p>
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2.5 py-1 rounded">Shirodhara</span>
+                          <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2.5 py-1 rounded">Nasya</span>
+                        </div>
+                      </div>
+                      <div class="inline-flex items-center gap-1.5 font-semibold text-gray-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-5 h-5 text-amber-500">
+                          <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <span>4.7</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-start justify-between p-4 border border-gray-200 rounded-md hover:bg-gray-50 transition">
+                      <div>
+                        <h4 class="text-[16px] font-semibold text-gray-900">Dr. Rajesh Mehta</h4>
+                        <p class="text-xs text-gray-500 mb-3">24 reviews</p>
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2.5 py-1 rounded">Udvartana</span>
+                          <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2.5 py-1 rounded">Pizhichil</span>
+                        </div>
+                      </div>
+                      <div class="inline-flex items-center gap-1.5 font-semibold text-gray-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-5 h-5 text-amber-500">
+                          <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <span>4.6</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-start justify-between p-4 border border-gray-200 rounded-md hover:bg-gray-50 transition">
+                      <div>
+                        <h4 class="text-[16px] font-semibold text-gray-900">Dr. Kavya Nair</h4>
+                        <p class="text-xs text-gray-500 mb-3">19 reviews</p>
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2.5 py-1 rounded">Basti</span>
+                          <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2.5 py-1 rounded">Virechana</span>
+                        </div>
+                      </div>
+                      <div class="inline-flex items-center gap-1.5 font-semibold text-gray-900">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-5 h-5 text-amber-500">
+                          <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                        </svg>
+                        <span>4.8</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="mt-10 text-center text-xs text-gray-500">
+                © <span id="year">2025</span> PanchaFlow. All rights reserved.
+              </footer>
+            </div>
+
+            <!-- Patient Feedback Panel -->
+            <div class="w-1/2 shrink-0">
+              <div class="flex flex-col gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div class="border border-gray-200 rounded-lg p-4">
+                    <p class="text-sm text-gray-500">Average Rating</p>
+                    <div class="mt-1 text-[24px] font-semibold tracking-tight text-gray-900">4.2</div>
+                    <!-- Stars horizontal -->
+                    <div class="mt-1 flex items-center gap-1">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 text-amber-500">
+                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 text-amber-500">
+                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 text-amber-500">
+                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 text-amber-500">
+                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 text-gray-300">
+                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="border border-gray-200 rounded-lg p-4">
+                    <p class="text-sm text-gray-500">Total Reviews</p>
+                    <div class="mt-1 text-[24px] font-semibold tracking-tight text-gray-900">5</div>
+                    <p class="text-xs text-green-600 mt-1">+8 this week</p>
+                  </div>
+                  <div class="border border-gray-200 rounded-lg p-4">
+                    <p class="text-sm text-gray-500">Response Rate</p>
+                    <div class="mt-1 text-[24px] font-semibold tracking-tight text-gray-900">85%</div>
+                    <p class="text-xs text-green-600 mt-1">↑ 5% this month</p>
+                  </div>
+                  <div class="border border-gray-200 rounded-lg p-4">
+                    <p class="text-sm text-gray-500">Satisfaction</p>
+                    <div class="mt-1 text-[24px] font-semibold tracking-tight text-gray-900">94%</div>
+                    <p class="text-xs text-green-600 mt-1">Excellent</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <div class="flex-1 border border-gray-200 rounded-lg px-4 py-2.5 flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="lucide lucide-search w-5 h-5 text-gray-500">
+                      <path d="m21 21-4.34-4.34"></path>
+                      <circle cx="11" cy="11" r="8"></circle>
+                    </svg>
+                    <input type="text" placeholder="Search feedback by patient, therapy, or comment..." class="flex-1 text-sm text-gray-700 placeholder:text-gray-400 focus:outline-none">
+                  </div>
+                  <button class="px-4 py-2.5 rounded-md border border-gray-200 text-sm text-gray-700 hover:bg-gray-50 inline-flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="filter" class="lucide lucide-filter w-4 h-4">
+                      <path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"></path>
+                    </svg>
+                  </button>
+                  <button class="px-4 py-2.5 rounded-md border border-gray-200 text-sm text-gray-700 hover:bg-gray-50 inline-flex items-center gap-2">
+                    All Ratings
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" class="lucide lucide-chevron-down w-4 h-4">
+                      <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="border border-gray-200 rounded-lg p-6">
+                  <div class="flex items-start justify-between">
+                    <div class="flex items-start gap-4">
+                      <div class="h-10 w-10 rounded-full bg-gray-100 text-gray-700 font-semibold flex items-center justify-center">RK</div>
+                      <div>
+                        <h4 class="text-[16px] font-semibold text-gray-900">Rajesh Kumar</h4>
+                        <p class="text-xs text-gray-500">Abhyanga • Dr. Priya Sharma • Session 12</p>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium text-gray-700 bg-gray-100">Maintenance</span>
+                  </div>
+
+                  <div class="mt-3 flex items-center gap-2 pl-14">
+                    <div class="inline-flex items-center gap-1">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 text-amber-500">
+                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 text-amber-500">
+                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 text-amber-500">
+                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 text-amber-500">
+                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" class="lucide lucide-star w-4 h-4 text-gray-300">
+                        <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                      </svg>
+                    </div>
+                    <span class="text-xs text-gray-500">1/20/2024</span>
+                  </div>
+
+                  <p class="mt-3 text-[16px] text-gray-800">
+                    Excellent treatment! I felt immediate relief from my arthritis pain. Dr. Priya's technique was perfect and the overall experience was very relaxing. Highly recommend!
+                  </p>
+
+                  <div class="mt-4 pt-4 border-t border-gray-200 flex items-center justify-between flex-wrap gap-3">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-xs text-gray-500">Symptoms addressed:</span>
+                      <span class="text-xs font-medium text-gray-700 bg-gray-100 px-2.5 py-1 rounded">Pain Relief</span>
+                      <span class="text-xs font-medium text-gray-700 bg-gray-100 px-2.5 py-1 rounded">Improved Mobility</span>
+                      <span class="text-xs font-medium text-gray-700 bg-gray-100 px-2.5 py-1 rounded">Better Sleep</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                      <div class="inline-flex items-center gap-1.5 text-sm text-gray-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="thumbs-up" class="lucide lucide-thumbs-up w-4 h-4">
+                          <path d="M7 10v12"></path>
+                          <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path>
+                        </svg>
+                        <span>8</span>
+                      </div>
+                      <button class="px-3 py-1.5 rounded-md border border-gray-200 text-sm text-gray-700 hover:bg-gray-50 inline-flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="reply" class="lucide lucide-reply w-4 h-4">
+                          <path d="M20 18v-2a4 4 0 0 0-4-4H4"></path>
+                          <path d="m9 17-5-5 5-5"></path>
+                        </svg>
+                        Reply
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="mt-10 text-center text-xs text-gray-500">
+                  © <span class="year-copy">2025</span> PanchaFlow. All rights reserved.
+                </footer>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Initialize lucide icons on load
+    document.addEventListener('DOMContentLoaded', function () {
+      const y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+      // also sync any additional year copies inside the second panel
+      document.querySelectorAll('.year-copy').forEach(el => el.textContent = new Date().getFullYear());
+      if (window.lucide && lucide.createIcons) {
+        lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+      }
+    });
+
+    // Sliding tabs
+    function switchTab(tab) {
+      const track = document.getElementById('tab-track');
+      const btnFeedback = document.getElementById('btn-feedback');
+      const btnAnalytics = document.getElementById('btn-analytics');
+
+      if (!track || !btnFeedback || !btnAnalytics) return;
+
+      const activate = (btn) => {
+        btn.classList.add('bg-white', 'text-gray-900', 'shadow-sm', 'font-semibold');
+        btn.classList.remove('text-gray-600', 'font-medium');
+      };
+      const deactivate = (btn) => {
+        btn.classList.remove('bg-white', 'text-gray-900', 'shadow-sm', 'font-semibold');
+        btn.classList.add('text-gray-600', 'font-medium');
+      };
+
+      if (tab === 'feedback') {
+        track.style.transform = 'translateX(-50%)';
+        activate(btnFeedback);
+        deactivate(btnAnalytics);
+      } else {
+        track.style.transform = 'translateX(0%)';
+        activate(btnAnalytics);
+        deactivate(btnFeedback);
+      }
+    }
+  </script>
+
+</body>
+</html>

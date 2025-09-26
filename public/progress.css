@@ -1,0 +1,444 @@
+
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+         /* Sidebar styles */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 288px;
+            background-color: #ffffff;
+            border-right: 1px solid rgba(229, 231, 235, 0.7);
+            display: flex;
+            flex-direction: column;
+            z-index: 40;
+        }
+
+        .sidebar-header {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 20px;
+        }
+
+        .sidebar-logo {
+            height: 36px;
+            width: 36px;
+            border-radius: 8px;
+            border: 1px solid rgba(229, 231, 235, 0.7);
+            display: grid;
+            place-content: center;
+        }
+
+        .sidebar-logo-icon {
+            height: 20px;
+            width: 20px;
+            color: #059669;
+        }
+
+        .sidebar-title {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .sidebar-nav {
+            margin-top: 16px;
+            padding: 0 8px;
+            flex: 1;
+        }
+
+        .sidebar-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #374151;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+            margin-bottom: 2px;
+        }
+
+        .sidebar-nav-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .sidebar-nav-item.active {
+            background-color: #111827;
+            color: #ffffff;
+        }
+
+        .sidebar-nav-icon-svg {
+            width: 16px;
+            height: 16px;
+            color: #6b7280;
+        }
+
+        .sidebar-nav-item:not(.active) .sidebar-nav-icon-svg {
+            color: #6b7280;
+        }
+
+        .sidebar-nav-item.active .sidebar-nav-icon-svg {
+            color: #ffffff;
+        }
+
+        .sidebar-footer {
+            padding: 0 16px 20px;
+            margin-top: auto;
+        }
+
+
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            margin-left: 288px;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            flex-shrink: 0;
+            color: #ffffff;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-action-btn {
+            background-color: #374151;
+            color: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.15s;
+        }
+        
+        .header-action-btn:hover {
+            background-color: #4b5563;
+        }
+
+        .header-action-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #e5e7eb;
+            color: #111827;
+            display: grid;
+            place-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .main {
+            flex: 1;
+            padding: 32px 24px;
+            overflow-y: auto;
+            background-color: #f9fafb;
+        }
+        
+        /* Page Header */
+        .page-header {
+            margin-bottom: 24px;
+        }
+        
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .page-header p {
+            font-size: 16px;
+            color: #6b7280;
+        }
+
+        /* Top Filters */
+        .top-filters {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .filter-button {
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #374151;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.15s;
+        }
+
+        .filter-button:hover {
+            border-color: #9ca3af;
+            background-color: #f9fafb;
+        }
+
+        .filter-button svg {
+            width: 16px;
+            height: 16px;
+            color: #6b7280;
+        }
+
+        /* Overview Tabs */
+        .overview-tabs {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.15s;
+        }
+
+        .tab-btn:hover {
+            color: #111827;
+        }
+
+        .tab-btn.active {
+            color: #111827;
+            font-weight: 600;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #111827;
+        }
+
+        /* Summary Cards */
+        .summary-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .summary-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+        .card-icon-container {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #f3f4f6;
+            display: grid;
+            place-content: center;
+        }
+        
+        .card-icon-container.green { background-color: #dcfce7; }
+        .card-icon-container.purple { background-color: #ede9fe; }
+        .card-icon-container.orange { background-color: #fff7ed; }
+
+        .card-icon-container svg {
+            width: 16px;
+            height: 16px;
+            color: #6b7280;
+        }
+        .card-icon-container.green svg { color: #16a34a; }
+        .card-icon-container.purple svg { color: #6d28d9; }
+        .card-icon-container.orange svg { color: #ea580c; }
+
+
+        .card-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .card-trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .card-trend.positive { color: #059669; }
+        .card-trend.negative { color: #ef4444; }
+        .card-trend.neutral { color: #6b7280; }
+
+        .card-trend svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        /* Chart Containers */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .chart-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-card h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .chart-card p {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+        
+        /* New chart container for proper sizing */
+        .chart-container {
+            position: relative;
+            height: 200px; /* Set a fixed height for the charts */
+            max-width: 100%; /* Ensure it doesn't overflow */
+        }
+
+        /* Monthly Performance Chart */
+        .monthly-performance-chart .chart-container {
+            height: 250px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .main {
+                padding: 24px 16px;
+            }
+            .header {
+                padding: 0 16px;
+            }
+            .top-filters {
+                justify-content: flex-start;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-dropdown {
+                width: 100%;
+            }
+            .filter-button {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .summary-cards-grid, .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    

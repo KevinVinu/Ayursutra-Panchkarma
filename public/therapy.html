@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PanchaFlow • Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #ffffff;
+            color: #111827;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 288px;
+            background-color: #ffffff;
+            border-right: 1px solid rgba(229, 231, 235, 0.7);
+            display: flex;
+            flex-direction: column;
+            transform: translateX(-100%);
+            z-index: 40;
+        }
+
+        @media (min-width: 768px) {
+            .sidebar {
+                transform: translateX(0);
+            }
+        }
+
+        .sidebar-header {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 20px;
+        }
+
+        .sidebar-logo {
+            height: 36px;
+            width: 36px;
+            border-radius: 8px;
+            border: 1px solid rgba(229, 231, 235, 0.7);
+            display: grid;
+            place-content: center;
+        }
+
+        .sidebar-logo-icon {
+            height: 20px;
+            width: 20px;
+            color: #059669;
+        }
+
+        .sidebar-title {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .sidebar-nav {
+            margin-top: 16px;
+            padding: 0 8px;
+            flex: 1;
+        }
+
+        .sidebar-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #374151;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .sidebar-nav-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .sidebar-nav-item.active {
+            background-color: #111827;
+            color: #ffffff;
+        }
+
+        .sidebar-nav-icon-svg {
+            width: 16px;
+            height: 16px;
+            color: #6b7280;
+        }
+
+        .sidebar-nav-item.active .sidebar-nav-icon-svg {
+            color: #ffffff;
+        }
+
+        /* Main content */
+        .main-content {
+            flex: 1;
+        }
+
+        @media (min-width: 768px) {
+            .main-content {
+                margin-left: 288px;
+            }
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+        }
+
+        .header-container {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+        }
+
+        @media (min-width: 640px) {
+            .header-container {
+                padding: 0 24px;
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 36px;
+            width: 36px;
+            border-radius: 8px;
+            border: 1px solid rgba(229, 231, 235, 0.7);
+            background: transparent;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .header-menu-btn {
+                display: none;
+            }
+        }
+
+        .header-menu-icon {
+            width: 20px;
+            height: 20px;
+            color: #374151;
+        }
+
+        /* Main section */
+        .main {
+            padding: 32px 16px;
+        }
+
+        @media (min-width: 640px) {
+            .main {
+                padding: 32px 24px;
+            }
+        }
+
+        .main-title {
+            font-size: 30px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .main-subtitle {
+            color: #4b5563;
+            margin-top: 4px;
+        }
+
+        /* New Therapy Tracking Content */
+        .tabs-container {
+            margin-top: 32px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 32px;
+        }
+
+        .tab {
+            padding: 12px 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: #111827;
+            border-bottom-color: #111827;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            position: relative;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 20px;
+            height: 20px;
+            color: #3b82f6;
+        }
+
+        .stat-icon.green {
+            color: #10b981;
+        }
+
+        .stat-icon.success {
+            color: #059669;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 600;
+            color: #111827;
+            margin-top: 4px;
+        }
+
+        .session-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .session-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .session-info {
+            flex: 1;
+        }
+
+        .session-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .session-subtitle {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .session-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-left: auto;
+        }
+
+        .session-progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 16px 0;
+        }
+
+        .progress-label {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .progress-time {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #111827;
+            width: 15%;
+            transition: width 0.3s ease;
+        }
+
+        .treatment-steps {
+            margin-top: 24px;
+        }
+
+        .steps-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .step-item:last-child {
+            border-bottom: none;
+        }
+
+        .step-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-checkbox.completed {
+            background: #10b981;
+            border-color: #10b981;
+        }
+
+        .step-checkbox.completed::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .step-content {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .step-name {
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .step-name.completed {
+            color: #6b7280;
+            text-decoration: line-through;
+        }
+
+        .step-duration {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .step-status {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+        }
+
+        .btn-primary {
+            background: #111827;
+            border: 1px solid #111827;
+            color: #ffffff;
+            margin-left: auto;
+        }
+
+        .btn-primary:hover {
+            background: #374151;
+        }
+
+        .progress-percent {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            margin-left: auto;
+        }
+    </style>
+</head> 
+<body class="body">
+    <div class="container">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="activity" class="sidebar-logo-icon"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>
+                </div>
+                <div>
+                    <div class="sidebar-title">Ayursutra</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="sidebar-nav-item" href="#">
+                    <span class="sidebar-nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="home" class="sidebar-nav-icon-svg"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                    </span>
+                    <span class="sidebar-nav-text">Dashboard</span>
+                </a>
+                <a class="sidebar-nav-item" href="patient.html">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" class="sidebar-nav-icon-svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                    <span class="sidebar-nav-text">Patients</span>
+                </a>
+                <a class="sidebar-nav-item" href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar" class="sidebar-nav-icon-svg"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>
+                    <span class="sidebar-nav-text">Appointments</span>
+                </a>
+                <a class="sidebar-nav-item active" href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="activity" class="sidebar-nav-icon-svg"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>
+                    <span class="sidebar-nav-text">Therapy Tracking</span>
+                </a>
+                <a class="sidebar-nav-item" href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="sidebar-nav-icon-svg"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>
+                    <span class="sidebar-nav-text">Progress</span>
+                </a>
+                <a class="sidebar-nav-item" href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" class="sidebar-nav-icon-svg"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>
+                    <span class="sidebar-nav-text">Notifications</span>
+                </a>
+                <a class="sidebar-nav-item" href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" class="sidebar-nav-icon-svg"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg>
+                    <span class="sidebar-nav-text">Feedback</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer"></div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main-content">
+            <!-- Top bar -->
+            <header class="header">
+                <div class="header-container">
+                    <div class="header-left">
+                        <button id="menuBtn" class="header-menu-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="panel-left-open" class="header-menu-icon"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path><path d="m14 9 3 3-3 3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="main">
+                <div>
+                    <h1 class="main-title">Therapy Tracking</h1>
+                    <p class="main-subtitle">Monitor real-time therapy sessions and progress</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <div class="tab active">Active Sessions</div>
+                        <div class="tab">Recent Sessions</div>
+                        <div class="tab">Analytics</div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Active Sessions</div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon">
+                                <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-value">2</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Avg. Duration</div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon green">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12,6 12,12 16,14"/>
+                            </svg>
+                        </div>
+                        <div class="stat-value">75m</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-label">Success Rate</div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stat-icon success">
+                                <path d="m9 12 2 2 4-4"/>
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                        </div>
+                        <div class="stat-value">98%</div>
+                    </div>
+                </div>
+
+                <!-- Active Session -->
+                <div class="session-card">
+                    <div class="session-header">
+                        <div class="session-info">
+                            <div class="session-title">Rajesh Kumar - Abhyanga</div>
+                            <div class="session-subtitle">Dr. Priya Sharma • Treatment Room 1 • Started: 09:00 AM</div>
+                        </div>
+                        <div class="session-badge">In-progress</div>
+                        <div class="progress-percent">
+                            Progress<br>
+                            <strong>15%</strong>
+                        </div>
+                    </div>
+
+                    <div class="session-progress-info">
+                        <div class="progress-label">Current Phase: Preparation</div>
+                        <div class="progress-time">1h 30m estimated</div>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+
+                    <div class="treatment-steps">
+                        <div class="steps-title">Treatment Steps</div>
+
+                        <div class="step-item">
+                            <div class="step-checkbox completed"></div>
+                            <div class="step-content">
+                                <div class="step-name completed">Patient preparation</div>
+                                <div class="step-duration">10m</div>
+                            </div>
+                        </div>
+
+                        <div class="step-item">
+                            <div class="step-checkbox completed"></div>
+                            <div class="step-content">
+                                <div class="step-name completed">Oil warming</div>
+                                <div class="step-duration">5m</div>
+                            </div>
+                        </div>
+
+                        <div class="step-item">
+                            <div class="step-checkbox"></div>
+                            <div class="step-content">
+                                <div class="step-name">Full body massage</div>
+                                <div class="step-duration">1h 0m</div>
+                                <div class="step-status">Complete</div>
+                            </div>
+                        </div>
+
+                        <div class="step-item">
+                            <div class="step-checkbox"></div>
+                            <div class="step-content">
+                                <div class="step-name">Steam therapy</div>
+                                <div class="step-duration">10m</div>
+                                <div class="step-status">Complete</div>
+                            </div>
+                        </div>
+
+                        <div class="step-item">
+                            <div class="step-checkbox"></div>
+                            <div class="step-content">
+                                <div class="step-name">Rest period</div>
+                                <div class="step-duration">5m</div>
+                                <div class="step-status">Complete</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="14" y="4" width="4" height="16" rx="1"/>
+                                <rect x="6" y="4" width="4" height="16" rx="1"/>
+                            </svg>
+                            Pause
+                        </button>
+                        <button class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            </svg>
+                            Stop
+                        </button>
+                        <button class="btn btn-secondary">Add Notes</button>
+                        <button class="btn btn-primary">Complete Session</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Mobile menu toggle
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            document.getElementById('sidebar').style.transform = 
+                document.getElementById('sidebar').style.transform === 'translateX(0px)' 
+                    ? 'translateX(-100%)' 
+                    : 'translateX(0px)';
+        });
+
+        // Progress animation
+        setTimeout(() => {
+            document.querySelector('.progress-fill').style.width = '15%';
+        }, 1000);
+    </script>
+</body>
+</html>
