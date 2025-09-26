@@ -11,8 +11,8 @@ const nodemailer = require('nodemailer');
 const transporter = nodemailer.createTransport({
     service: 'gmail', // You can use other services like Outlook, Yahoo, etc.
     auth: {
-        user: 'riddlezzz.yt@gmail.com', // Your email address
-        pass: 'jvak ulgw eypt naqf' // Your app password (not regular password)
+        user: '', // Your email address
+        pass: '' // Your app password (not regular password)
     }
 });
 
@@ -1893,4 +1893,5 @@ app.listen(PORT, () => {
   console.log(`🏠 Homepage: http://localhost:${PORT}/`);
   console.log(`🔐 Login: http://localhost:${PORT}/login.html`);
   console.log(`📊 Dashboard: http://localhost:${PORT}/dashboard?doctor_id=1`);
+
 });
